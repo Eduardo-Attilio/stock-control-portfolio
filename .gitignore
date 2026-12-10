@@ -1,0 +1,64 @@
+# Local agent instructions and descriptive documentation
+AGENTS.md
+docs/
+.agents/
+.codex/
+*.[mM][dD]
+*.[mM][aA][rR][kK][dD][oO][wW][nN]
+!README.md
+!/docs-public/ARCHITECTURE.md
+!/docs-public/BUSINESS_RULES.md
+!/docs-public/API_REFERENCE.md
+!/docs-public/QUALITY_ASSURANCE.md
+
+# Local environment files and private keys
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local editor settings
+.vscode/
+.idea/
+
+# Dependencies, build output and caches
+node_modules/
+.next/
+dist/
+coverage/
+.cache/
+.turbo/
+*.tsbuildinfo
+
+# Logs and temporary files
+logs/
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# User uploads and local runtime data
+/backend/public/avatars/
+uploads/
+postgres_data/
+pgdata/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+*.dump
+*.bak
+*.backup

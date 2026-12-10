@@ -1,0 +1,2 @@
+FROM postgres:17.12-alpine3.24@sha256:077a1443ef005d4b796aff69027438245e61d5eebc7901c1dd8cbad43b88438f
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client

@@ -1,0 +1,2 @@
+ALTER TABLE "user_permissions" ADD COLUMN "direct_grant" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "user_permissions" ADD CONSTRAINT "user_permissions_direct_employee" CHECK ("user_permissions"."role" = 'user' OR NOT "user_permissions"."direct_grant");

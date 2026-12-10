@@ -1,0 +1,97 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1768229281800,
+      "tag": "0000_optimal_carnage",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795186537055,
+      "tag": "0001_access_model",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795188012967,
+      "tag": "0002_account_transition",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795192882433,
+      "tag": "0003_operational_integrity",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795628649530,
+      "tag": "0004_optional_unit_prices",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795725018707,
+      "tag": "0005_sector_ownership_and_move_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796158722379,
+      "tag": "0006_administrator_permissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796391922489,
+      "tag": "0007_movement_valuation_and_hierarchy",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796419543143,
+      "tag": "0008_catalog_name_uniqueness",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796685084798,
+      "tag": "0009_catalog_lifecycle_and_user_codes",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796737497483,
+      "tag": "0010_direct_employee_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796754384023,
+      "tag": "0011_catalog_corrections",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796840859996,
+      "tag": "0012_explicit_employee_sector",
+      "breakpoints": true
+    }
+  ]
+}

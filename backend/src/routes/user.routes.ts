@@ -1,0 +1,23 @@
+import { limitValidation } from '../middlewares/validation-budget.middleware';
+import { Router } from 'express';
+import * as user from '../controllers/user.controller';
+import { requireAdmin } from '../middlewares/auth.middleware';
+import { uploadAvatar } from '../middlewares/upload.middleware';
+import { accountError, noStore } from '../middlewares/account-response.middleware';
+
+const router = Router();
+router.use(noStore, requireAdmin);
+router.post('/', user.createUser);
+router.post('/validate', limitValidation, user.validateUserCreation);
+router.get('/', user.listUsers);
+router.get('/:id', user.getUser);
+router.put('/:id', user.authorizeUserChange, uploadAvatar, user.updateUser);
+router.delete('/:id', user.status(false));
+router.post('/:id/reactivate', user.status(true));
+router.put('/:id/role', user.role);
+router.put('/:id/sector', user.transfer);
+router.put('/:id/sectors', user.sectors);
+router.put('/:id/permissions', user.permissions);
+router.post('/:id/reset-code', user.issue);
+router.use(accountError);
+export default router;

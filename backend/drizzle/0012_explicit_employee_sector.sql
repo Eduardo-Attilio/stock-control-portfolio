@@ -1,0 +1,1 @@
+ALTER TABLE "users" ALTER COLUMN "sector_id" DROP DEFAULT;

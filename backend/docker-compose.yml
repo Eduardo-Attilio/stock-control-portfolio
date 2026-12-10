@@ -1,0 +1,90 @@
+
+name: ${PROJECT_NAME:?PROJECT_NAME is required}
+
+services:
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile.postgres
+    command: ["postgres", "-c", "port=${POSTGRES_PORT:-5434}"]
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5435}:${POSTGRES_PORT:-5434}"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Database name is required}
+      POSTGRES_USER: ${POSTGRES_USER:?Database user is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Database password is required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -p ${POSTGRES_PORT:-5434} -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  database-setup:
+    build:
+      context: .
+      target: database-setup
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: ${POSTGRES_PORT:-5434}
+      PGDATABASE: ${POSTGRES_DB:?Database name is required}
+      PGUSER: ${POSTGRES_USER:?Database user is required}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Database password is required}
+      DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD:?Migration password is required}
+      DB_RUNTIME_PASSWORD: ${DB_RUNTIME_PASSWORD:?Runtime password is required}
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+  avatar-volume:
+    build:
+      context: .
+      target: api
+    user: "0:0"
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER]
+    security_opt: [no-new-privileges:true]
+    command: ["sh", "-ec", "chown -Rh node:node /app/public/avatars && chmod -R u+rwX,go-rwx /app/public/avatars"]
+    volumes:
+      - avatars:/app/public/avatars
+
+  app:
+    build:
+      context: .
+      target: api
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-${PORT:-3002}}:${PORT:-3002}"
+    environment:
+      PORT: ${PORT:-3002}
+      NODE_ENV: ${NODE_ENV:-development}
+      APP_NAME: ${APP_NAME:-Stock Control}
+      PGHOST: db
+      PGPORT: ${POSTGRES_PORT:-5434}
+      PGDATABASE: ${POSTGRES_DB:?Database name is required}
+      PGUSER: stock_runtime
+      PGPASSWORD: ${DB_RUNTIME_PASSWORD:?Runtime password is required}
+      API_BIND_HOST: 0.0.0.0
+      AUTH_PROXY_KEY: ${AUTH_PROXY_KEY:?Authentication proxy key is required}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3003}
+    depends_on:
+      database-setup:
+        condition: service_completed_successfully
+      avatar-volume:
+        condition: service_completed_successfully
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - avatars:/app/public/avatars
+
+volumes:
+  postgres_data:
+  avatars:

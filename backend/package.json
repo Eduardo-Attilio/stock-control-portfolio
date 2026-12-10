@@ -1,0 +1,64 @@
+{
+  "name": "stock-control-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API do Stock Control para gestão de catálogo, movimentações de estoque, permissões e auditoria.",
+  "author": {
+    "name": "Eduardo Attilio",
+    "url": "https://github.com/Eduardo-Attilio"
+  },
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eduardo-Attilio/stock-control-portfolio.git",
+    "directory": "backend"
+  },
+  "homepage": "https://github.com/Eduardo-Attilio/stock-control-portfolio",
+  "bugs": {
+    "url": "https://github.com/Eduardo-Attilio/stock-control-portfolio/issues"
+  },
+  "main": "dist/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/server.ts",
+    "build": "tsc",
+    "start": "node --env-file=.env --import tsx dist/server.js",
+    "test": "npm run test:unit",
+    "test:unit": "node --import tsx --test \"tests/unit/*.test.mjs\"",
+    "test:integration": "node --import tsx --test --test-timeout=120000 \"tests/*.integration.mjs\"",
+    "test:watch": "node --import tsx --test --watch \"tests/unit/*.test.mjs\"",
+    "test:coverage": "node -e \"require('node:fs').mkdirSync('coverage', { recursive: true })\" && node --import tsx --test --test-timeout=120000 --experimental-test-coverage --test-coverage-include=\"src/**/*.ts\" --test-coverage-include=\"src/*.ts\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/unit/*.test.mjs\" \"tests/*.integration.mjs\"",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "db:bootstrap-master": "node --env-file=.env --import tsx src/db/bootstrap-master.ts",
+    "db:seed": "node --env-file=.env --import tsx src/db/seed.ts"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "postgres": "^4.2.0",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.11",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+CREATE INDEX "moves_original_links" ON "moves" USING btree ("original_move_id") WHERE "moves"."original_move_id" IS NOT NULL;--> statement-breakpoint
+ALTER TABLE "admin_sectors" ADD CONSTRAINT "admin_sectors_one_owner" UNIQUE("sector_id");
